@@ -167,6 +167,17 @@ def test_readme_quotes_the_run():
         assert metrics[key]["display"] in readme
     assert f"{headline['quality_passed']} of {headline['quality_total']}" in readme
     assert f"{headline['eval_passed']} of {headline['eval_n']}" in readme
+    figures = json.loads(Path("outputs/readme_figures.json").read_text())
+    for row in figures["table"]:
+        assert row["y2024"] in readme
+        assert row["y2025"] in readme
+    assert figures["in_transit_display"] in readme
+    assert figures["event_revenue_display"] in readme
+    assert figures["gl_revenue_display"] in readme
+    for chart in figures["charts"]:
+        path = Path(chart)
+        assert path.exists() and path.stat().st_size > 5_000
+        assert chart.replace("docs/images/readme/", "") in readme or Path(chart).name in readme
 
 
 def test_review_queue_is_pending_and_scoped(con):

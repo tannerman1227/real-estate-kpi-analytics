@@ -34,6 +34,9 @@ def run_all() -> dict:
     if failed:
         raise SystemExit(f"Data-quality checks failed: {', '.join(failed)}")
     analysis = run_analysis(con)
+    from rekpi.readme_assets import render_readme_assets
+
+    render_readme_assets(con, checks)
     export_powerbi(con)
     render_mockups(con)
     queue = build_review_queue(con)

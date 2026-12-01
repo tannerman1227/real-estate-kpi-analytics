@@ -1,0 +1,61 @@
+table FactLandMonth
+	measure 'Lots Delivered' = SUM(FactLandMonth[lots_delivered])
+		formatString: "#,##0"
+		displayFolder: Land
+	measure 'Intercompany Lot Revenue' = SUM(FactLandMonth[intercompany_revenue])
+		formatString: "$#,##0"
+		displayFolder: Land
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+	column entity_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_key
+	column community_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_key
+	column entity_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_code
+	column community_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_code
+	column month_start
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month_start
+	column lots_delivered
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: lots_delivered
+	column development_cost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: development_cost
+	column development_cost_budget
+		dataType: double
+		summarizeBy: none
+		sourceColumn: development_cost_budget
+	column intercompany_revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: intercompany_revenue
+	partition FactLandMonth = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "FactLandMonth.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "date_key", Int64.Type }, { "entity_key", Int64.Type }, { "community_key", Int64.Type }, { "entity_code", type text }, { "community_code", type text }, { "month_start", type date }, { "lots_delivered", Int64.Type }, { "development_cost", type number }, { "development_cost_budget", type number }, { "intercompany_revenue", type number }})
+			in
+			    Typed

@@ -1,0 +1,19 @@
+{
+  "name": "Mesquite Range",
+  "dataColors": [
+    "#1F4E3D",
+    "#C4A35A",
+    "#8C4A3A",
+    "#3D5A4C",
+    "#D8CBB8",
+    "#6B7C6A",
+    "#A65D4E",
+    "#2C3E35"
+  ],
+  "foreground": "#1C2421",
+  "background": "#F7F4EF",
+  "tableAccent": "#1F4E3D",
+  "good": "#1F4E3D",
+  "bad": "#8C4A3A",
+  "neutral": "#C4A35A"
+}

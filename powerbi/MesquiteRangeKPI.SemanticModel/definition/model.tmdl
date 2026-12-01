@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	discourageImplicitMeasures
+
+ref table DimDate
+ref table DimEntity
+ref table DimCommunity
+ref table DimAccount
+ref table DimChannel
+ref table FactHomebuildingMonth
+ref table FactLeasingMonth
+ref table FactLandMonth
+ref table FactGlMonth
+ref table FactLeadWeek
+
+ref role Executive
+ref role FinancePartner
+ref role HomebuildingDirector
+ref role LeasingManager
+ref role MarketingAnalyst

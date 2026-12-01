@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "column-noi",
+  "position": {
+    "x": 20,
+    "y": 70,
+    "z": 1000,
+    "width": 760,
+    "height": 300,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCommunity"
+                    }
+                  },
+                  "Property": "community_name"
+                }
+              },
+              "queryRef": "DimCommunity.community_name",
+              "nativeQueryRef": "community_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLeasingMonth"
+                    }
+                  },
+                  "Property": "NOI Actual"
+                }
+              },
+              "queryRef": "FactLeasingMonth.NOI Actual",
+              "nativeQueryRef": "NOI Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactLeasingMonth"
+                    }
+                  },
+                  "Property": "NOI vs Budget"
+                }
+              },
+              "queryRef": "FactLeasingMonth.NOI vs Budget",
+              "nativeQueryRef": "NOI vs Budget"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'NOI by property'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

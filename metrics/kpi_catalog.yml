@@ -1,0 +1,515 @@
+version: 1
+catalog_owner: Finance Data Products
+as_of: 2026-11-30
+company: Mesquite Range Partners
+notes:
+  - Every rate is a ratio of sums over the requested grain, not an average of community rates.
+  - Stock metrics (backlog) use the last month in the requested period.
+  - The agent may read only the source_view named on each KPI.
+kpis:
+  - id: sales_pace
+    name: Sales Pace
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: ratio_of_sums
+    numerator: net_contracts
+    denominator: is_active_selling
+    source_view: analytics.vw_homebuilding_monthly
+    format: number
+    decimals: 2
+    polarity: higher_is_better
+    owner: Homebuilding Finance
+    aliases: ["sales pace", "pace", "net sales pace"]
+    definition: >
+      Net contracts in the period divided by the number of community-months
+      that had lots offered or at least one gross contract. Net contracts are
+      gross contracts written in the month minus cancellations dated in the month.
+    formula_plain: SUM(net_contracts) / SUM(is_active_selling)
+    caveats: >
+      A cancellation is counted in the month it is dated, which may be a later
+      month than the contract. Pace can be negative when cancellations exceed
+      new contracts. This is not a sales-per-week figure and it is not weighted
+      by community size.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: absorption_rate
+    name: Absorption Rate
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: ratio_of_sums
+    numerator: net_contracts
+    denominator: lots_offered
+    source_view: analytics.vw_homebuilding_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Homebuilding Finance
+    aliases: ["absorption rate", "absorption"]
+    definition: >
+      Net contracts divided by lots offered. Lots offered are lots available at
+      the beginning of the month plus lots released to the sales floor during
+      the month. Cancellations put a lot back only at month end, so a cancelled
+      lot is not available to resell until the next month.
+    formula_plain: SUM(net_contracts) / SUM(lots_offered)
+    caveats: >
+      Do not multiply a monthly absorption rate by 12 and call it an annual rate
+      without saying so. Do not average community rates. A community that is
+      selling out will show a high rate because the denominator shrinks, even
+      when the number of sales is ordinary. Months with no lots offered are
+      excluded from the denominator only when the sum itself is zero.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: cancellation_rate
+    name: Cancellation Rate
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: ratio_of_sums
+    numerator: cancellations
+    denominator: gross_contracts
+    source_view: analytics.vw_homebuilding_monthly
+    format: percent
+    decimals: 1
+    polarity: lower_is_better
+    owner: Homebuilding Sales Operations
+    aliases: ["cancellation rate", "cancel rate", "cancellations rate"]
+    definition: >
+      Cancellations dated in the period divided by gross contracts written in
+      the period. The numerator and the denominator are not the same cohort.
+    formula_plain: SUM(cancellations) / SUM(gross_contracts)
+    caveats: >
+      A contract written in March and cancelled in May raises May's rate and
+      does not restate March. A small community can post a 100% rate on one
+      cancellation. This is not a forecast of future fallout.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: backlog_value
+    name: Backlog Value
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community, month-end stock
+    aggregation: end_of_period_sum
+    column: backlog_value_eom
+    source_view: analytics.vw_homebuilding_monthly
+    format: currency
+    decimals: 0
+    polarity: context
+    owner: Homebuilding Finance
+    aliases: ["backlog value", "backlog dollars", "sold not closed"]
+    definition: >
+      Contract price of homes under contract at the end of the last month in
+      the period. Under contract means the contract date has passed, the home
+      has not closed, and it has not been cancelled as of that month end.
+    formula_plain: SUM(backlog_value_eom) at the last month in the filter
+    caveats: >
+      Backlog is a stock. Do not sum it across months. Price is the contract
+      price after incentives, not a forecast of the final closing price, and
+      it is not revenue. Revenue is recognized at closing, with the GL cutoff
+      described in the finance bridge.
+    access_roles: [executive, finance_partner, homebuilding_director]
+
+  - id: backlog_homes
+    name: Backlog Homes
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community, month-end stock
+    aggregation: end_of_period_sum
+    column: backlog_homes_eom
+    source_view: analytics.vw_homebuilding_monthly
+    format: integer
+    decimals: 0
+    polarity: context
+    owner: Homebuilding Sales Operations
+    aliases: ["backlog homes", "backlog units", "backlog count"]
+    definition: Count of homes in backlog at the end of the last month in the period.
+    formula_plain: SUM(backlog_homes_eom) at the last month in the filter
+    caveats: A home is not in backlog after its close date or its cancel date. This is not a construction-stage count.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: gross_margin_per_closing
+    name: Gross Margin per Closing
+    division: homebuilding
+    entity_codes: [HB]
+    grain: closing
+    aggregation: ratio_of_sums
+    numerator: gross_margin_amount
+    denominator: closings
+    source_view: analytics.vw_homebuilding_monthly
+    format: currency
+    decimals: 0
+    polarity: higher_is_better
+    owner: Homebuilding Finance
+    aliases: ["gross margin per closing", "margin per closing", "margin per home", "gross margin"]
+    definition: >
+      Sum of (contract price minus lot cost minus build cost) on homes closed
+      in the period, divided by the number of closings. Price is after incentives.
+    formula_plain: SUM(gross_margin_amount) / SUM(closings)
+    caveats: >
+      This is an operational margin on the closing date, before corporate
+      overhead, marketing, and interest. It will not match GL home margin in a
+      month when closings fall on or after the 27th, because those dollars are
+      recognized in the next GL month. It is not a contribution margin and not
+      cash.
+    access_roles: [executive, finance_partner, homebuilding_director]
+
+  - id: gross_margin_pct
+    name: Gross Margin Percent
+    division: homebuilding
+    entity_codes: [HB]
+    grain: closing
+    aggregation: ratio_of_sums
+    numerator: gross_margin_amount
+    denominator: closing_revenue
+    source_view: analytics.vw_homebuilding_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Homebuilding Finance
+    aliases: ["gross margin percent", "margin percent", "margin percentage", "gross margin %"]
+    definition: Operational gross margin dollars divided by closing revenue on homes closed in the period.
+    formula_plain: SUM(gross_margin_amount) / SUM(closing_revenue)
+    caveats: Same timing and scope limits as gross margin per closing. A mix shift toward lower-priced plans changes the percent even when dollars per home are stable.
+    access_roles: [executive, finance_partner, homebuilding_director]
+
+  - id: cycle_time_days
+    name: Cycle Time
+    division: homebuilding
+    entity_codes: [HB]
+    grain: closing
+    aggregation: ratio_of_sums
+    numerator: cycle_time_days_sum
+    denominator: closings
+    source_view: analytics.vw_homebuilding_monthly
+    format: number
+    decimals: 1
+    polarity: lower_is_better
+    owner: Homebuilding Operations
+    aliases: ["cycle time", "days to close", "contract to close"]
+    definition: Average days from contract date to close date for homes that closed in the period.
+    formula_plain: SUM(cycle_time_days_sum) / SUM(closings)
+    caveats: >
+      Cancelled contracts are excluded because they have no close date. This is
+      not construction cycle time from start to completion, and it is not a
+      cycle time for homes still in backlog.
+    access_roles: [executive, finance_partner, homebuilding_director]
+
+  - id: closings
+    name: Closings
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: sum
+    column: closings
+    source_view: analytics.vw_homebuilding_monthly
+    format: integer
+    decimals: 0
+    polarity: higher_is_better
+    owner: Homebuilding Sales Operations
+    aliases: ["closings", "homes closed", "closed homes"]
+    definition: Count of homes with a close date in the period, excluding quarantined contracts.
+    formula_plain: SUM(closings)
+    caveats: Counted on the close date, which can differ from the GL revenue month when the close is on or after the 27th.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: net_contracts
+    name: Net Contracts
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: sum
+    column: net_contracts
+    source_view: analytics.vw_homebuilding_monthly
+    format: integer
+    decimals: 0
+    polarity: higher_is_better
+    owner: Homebuilding Sales Operations
+    aliases: ["net contracts", "net sales", "net orders"]
+    definition: Gross contracts written in the period minus cancellations dated in the period.
+    formula_plain: SUM(net_contracts)
+    caveats: Not a cohort net of the contracts written in the period. Can be negative.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: lead_to_contract
+    name: Lead to Contract
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: ratio_of_sums
+    numerator: gross_contracts
+    denominator: leads
+    source_view: analytics.vw_homebuilding_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Marketing
+    aliases: ["lead to contract", "lead conversion", "conversion rate"]
+    definition: >
+      Gross contracts divided by marketing leads. Leads are counted in the
+      month of the week-start date. Contracts are not required to join to a
+      person-level lead.
+    formula_plain: SUM(gross_contracts) / SUM(leads)
+    caveats: >
+      This is not a cohort conversion rate and not a unique-person rate. A
+      week that starts in one month and ends in the next is attributed entirely
+      to the week-start month. Traffic spikes from a campaign can lower the
+      rate without any change in sales operations.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: traffic_to_contract
+    name: Traffic to Contract
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: ratio_of_sums
+    numerator: gross_contracts
+    denominator: traffic
+    source_view: analytics.vw_homebuilding_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Marketing
+    aliases: ["traffic to contract", "traffic conversion"]
+    definition: Gross contracts divided by onsite and other traffic counts from the marketing extract.
+    formula_plain: SUM(gross_contracts) / SUM(traffic)
+    caveats: Same attribution limits as lead to contract. Traffic is a source-system count, not a verified tour.
+    access_roles: [executive, finance_partner, homebuilding_director, marketing_analyst]
+
+  - id: occupancy_rate
+    name: Occupancy Rate
+    division: leasing
+    entity_codes: [MC]
+    grain: property-month
+    aggregation: ratio_of_sums
+    numerator: units_occupied
+    denominator: units_total
+    source_view: analytics.vw_leasing_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Living Asset Management
+    aliases: ["occupancy", "occupancy rate", "occupied"]
+    definition: >
+      Occupied units divided by total units, summed across property-months in
+      the period. A 240-unit property counts more than a 22-unit retail asset.
+    formula_plain: SUM(units_occupied) / SUM(units_total)
+    caveats: >
+      This is economic unit occupancy at month end, not a square-foot occupancy
+      and not a daily average. Retail shop space is included in the Living
+      entity. It does not measure rent collected.
+    access_roles: [executive, finance_partner, leasing_manager, marketing_analyst]
+
+  - id: lease_trade_out
+    name: Lease Trade-out
+    division: leasing
+    entity_codes: [MC]
+    grain: lease event
+    aggregation: ratio_of_sums
+    numerator: tradeout_delta
+    denominator: tradeout_prior_rent
+    source_view: analytics.vw_leasing_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Living Asset Management
+    aliases: ["lease trade-out", "trade-out", "tradeout", "lease trade out", "rent trade-out"]
+    definition: >
+      Sum of (new rent minus prior rent) divided by sum of prior rent, for new
+      leases and renewals in the period where prior rent is known.
+    formula_plain: SUM(tradeout_delta) / SUM(tradeout_prior_rent)
+    caveats: >
+      This mixes new leases and renewals. It is not a same-tenant renewal
+      spread and not a market-rent index. A full-year rate can hide a
+      concession window in part of the year. Prior rent is the previous rent
+      on the unit, not the asking rent.
+    access_roles: [executive, finance_partner, leasing_manager]
+
+  - id: delinquency_rate
+    name: Delinquency Rate
+    division: leasing
+    entity_codes: [MC]
+    grain: property-month
+    aggregation: ratio_of_sums
+    numerator: delinquent_balance
+    denominator: billed_rent
+    source_view: analytics.vw_leasing_monthly
+    format: percent
+    decimals: 1
+    polarity: lower_is_better
+    owner: Living Asset Management
+    aliases: ["delinquency", "delinquency rate", "delinquent"]
+    definition: Delinquent receivable balance divided by rent billed in the period.
+    formula_plain: SUM(delinquent_balance) / SUM(billed_rent)
+    caveats: >
+      A balance can remain delinquent across months, so this is not new
+      delinquency and it is not a write-off rate. It is not proof of a
+      collections-process failure. Retail and multifamily are pooled when the
+      filter is the whole Living entity.
+    access_roles: [executive, finance_partner, leasing_manager]
+
+  - id: noi
+    name: NOI
+    division: leasing
+    entity_codes: [MC]
+    grain: property-month
+    aggregation: sum
+    column: noi_actual
+    source_view: analytics.vw_leasing_monthly
+    format: currency
+    decimals: 0
+    polarity: higher_is_better
+    owner: Living Asset Management
+    aliases: ["noi", "net operating income"]
+    definition: >
+      Rental revenue plus other property income minus property operating
+      expense. Marketing (account 6200) and interest (account 7100) are
+      excluded. Intercompany lot transfers are not in NOI.
+    formula_plain: SUM(noi_actual)
+    caveats: >
+      Unlevered property operating result. Not FFO, not cash flow, not
+      contribution after corporate overhead. The April 2025 Knox Street rental
+      budget was rejected by the scale rule; that month's actual NOI is still
+      included here. Variance math is a different KPI and drops incomplete
+      budget months.
+    access_roles: [executive, finance_partner, leasing_manager]
+
+  - id: noi_variance_pct
+    name: NOI vs Budget
+    division: leasing
+    entity_codes: [MC]
+    grain: property-month
+    aggregation: variance_pct
+    actual_column: noi_actual
+    budget_column: noi_budget
+    source_view: analytics.vw_leasing_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Living Asset Management
+    aliases: ["noi vs budget", "noi variance", "noi versus budget"]
+    definition: >
+      (NOI actual minus NOI budget) divided by NOI budget. Property-months
+      whose budget is null because a component failed the budget scale rule
+      are left out of both the numerator and the denominator.
+    formula_plain: SUM(noi_actual where budget is present) / SUM(noi_budget) - 1
+    caveats: >
+      A small favorable variance at entity level can hide a property that
+      missed budget. This compares actuals to the GL budget, not to last year.
+      It is not a forecast. Incomplete budget months are excluded and should
+      be read in the data-quality report before someone treats the variance as
+      complete.
+    access_roles: [executive, finance_partner, leasing_manager]
+
+  - id: home_revenue_variance_pct
+    name: Home Revenue vs Budget
+    division: homebuilding
+    entity_codes: [HB]
+    grain: community-month
+    aggregation: variance_pct
+    actual_column: home_revenue_actual
+    budget_column: home_revenue_budget
+    source_view: analytics.vw_finance_monthly
+    format: percent
+    decimals: 1
+    polarity: higher_is_better
+    owner: Homebuilding Finance
+    aliases: ["home revenue vs budget", "closing revenue vs budget", "home revenue variance"]
+    definition: >
+      GL account 4100 actual minus budget, divided by budget. Actuals follow
+      the GL cutoff (closings on day 27 or later move to the next month), not
+      the operational close date.
+    formula_plain: SUM(home_revenue_actual) / SUM(home_revenue_budget) - 1, ignoring null budgets
+    caveats: >
+      Do not compare this to event-dated closing revenue without the bridge.
+      November 2026 closings on or after the 27th are in transit and are not
+      in the GL actual. Budget is a planning spread, not a seasonally revised
+      forecast.
+    access_roles: [executive, finance_partner, homebuilding_director]
+
+  - id: lots_delivered
+    name: Lots Delivered
+    division: land
+    entity_codes: [LD]
+    grain: project-month
+    aggregation: sum
+    column: lots_delivered
+    source_view: analytics.vw_land_monthly
+    format: integer
+    decimals: 0
+    polarity: context
+    owner: Land Development
+    aliases: ["lots delivered", "lot deliveries", "delivered lots"]
+    definition: Lots finished and delivered by the land entity during the period.
+    formula_plain: SUM(lots_delivered)
+    caveats: >
+      Not the same thing as lots released to the homebuilding sales floor, and
+      not a monthly tie to homebuilding releases. Deliveries are lumpy by
+      quarter. Do not read a quiet month as a stalled project without checking
+      the delivery calendar.
+    access_roles: [executive, finance_partner]
+
+  - id: development_cost_variance_pct
+    name: Development Cost vs Budget
+    division: land
+    entity_codes: [LD]
+    grain: project-month
+    aggregation: variance_pct
+    actual_column: development_cost
+    budget_column: development_cost_budget
+    source_view: analytics.vw_land_monthly
+    format: percent
+    decimals: 1
+    polarity: lower_is_better
+    owner: Land Development
+    aliases: ["development cost vs budget", "development cost variance", "land cost variance"]
+    definition: (Development cost actual minus budget) divided by budget. Negative means under the smooth monthly budget.
+    formula_plain: SUM(development_cost) / SUM(development_cost_budget) - 1
+    caveats: >
+      The budget is spread smoothly. Actual cost follows lot deliveries, so a
+      single quarter can look over budget even when the year is not. This is
+      spend, not an impairment and not NOI.
+    access_roles: [executive, finance_partner]
+
+  - id: intercompany_lot_revenue
+    name: Intercompany Lot Revenue
+    division: land
+    entity_codes: [LD]
+    grain: project-month
+    aggregation: sum
+    column: intercompany_revenue
+    source_view: analytics.vw_land_monthly
+    format: currency
+    decimals: 0
+    polarity: context
+    owner: Finance Data Products
+    aliases: ["intercompany revenue", "intercompany lot revenue", "lot transfer revenue"]
+    definition: >
+      Revenue the land entity records when lots are transferred to the
+      homebuilding entity (GL 4210). The account is flagged intercompany.
+    formula_plain: SUM(intercompany_revenue)
+    caveats: >
+      Eliminate this on a consolidated view. Do not add it to home closing
+      revenue. The homebuilding margin already includes lot cost. Adding the
+      two revenues double counts the lot.
+    access_roles: [executive, finance_partner]
+
+summaries:
+  - id: homebuilding_operating
+    name: Homebuilding operating summary
+    division: homebuilding
+    entity_codes: [HB]
+    aliases: ["summarize homebuilding", "homebuilding summary", "homebuilding kpis"]
+    kpis: [absorption_rate, sales_pace, cancellation_rate, backlog_value, gross_margin_per_closing, cycle_time_days]
+  - id: leasing_operating
+    name: Leasing operating summary
+    division: leasing
+    entity_codes: [MC]
+    aliases: ["summarize leasing", "leasing summary", "leasing kpis", "summarize multifamily"]
+    kpis: [occupancy_rate, lease_trade_out, delinquency_rate, noi_variance_pct]
+  - id: executive_snapshot
+    name: Executive snapshot
+    division: all
+    entity_codes: [HB, LD, MC]
+    aliases: ["executive summary", "summarize kpis", "company summary"]
+    kpis: [sales_pace, absorption_rate, cancellation_rate, occupancy_rate, delinquency_rate, noi_variance_pct]

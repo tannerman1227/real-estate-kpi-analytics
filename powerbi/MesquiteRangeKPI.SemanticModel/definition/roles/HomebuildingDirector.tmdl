@@ -1,0 +1,4 @@
+role HomebuildingDirector
+	modelPermission: read
+
+	tablePermission DimEntity = [entity_code] = "HB"

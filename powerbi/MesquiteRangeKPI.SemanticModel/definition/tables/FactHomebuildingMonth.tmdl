@@ -1,0 +1,138 @@
+table FactHomebuildingMonth
+	measure 'Net Contracts' = SUM(FactHomebuildingMonth[net_contracts])
+		formatString: "#,##0"
+		displayFolder: Homebuilding
+	measure 'Sales Pace' = DIVIDE(SUM(FactHomebuildingMonth[net_contracts]), SUM(FactHomebuildingMonth[is_active_selling]))
+		formatString: "0.00"
+		displayFolder: Homebuilding
+	measure 'Absorption Rate' = DIVIDE(SUM(FactHomebuildingMonth[net_contracts]), SUM(FactHomebuildingMonth[lots_offered]))
+		formatString: "0.0%"
+		displayFolder: Homebuilding
+	measure 'Cancellation Rate' = DIVIDE(SUM(FactHomebuildingMonth[cancellations]), SUM(FactHomebuildingMonth[gross_contracts]))
+		formatString: "0.0%"
+		displayFolder: Homebuilding
+	measure 'Gross Margin per Closing' = DIVIDE(SUM(FactHomebuildingMonth[gross_margin_amount]), SUM(FactHomebuildingMonth[closings]))
+		formatString: "$#,##0"
+		displayFolder: Homebuilding
+	measure 'Gross Margin Percent' = DIVIDE(SUM(FactHomebuildingMonth[gross_margin_amount]), SUM(FactHomebuildingMonth[closing_revenue]))
+		formatString: "0.0%"
+		displayFolder: Homebuilding
+	measure 'Cycle Time Days' = DIVIDE(SUM(FactHomebuildingMonth[cycle_time_days_sum]), SUM(FactHomebuildingMonth[closings]))
+		formatString: "0.0"
+		displayFolder: Homebuilding
+	measure 'Backlog Value' = ```
+		VAR LastMonth = MAX(FactHomebuildingMonth[month_start])
+		RETURN
+		    CALCULATE(
+		        SUM(FactHomebuildingMonth[backlog_value_eom]),
+		        FactHomebuildingMonth[month_start] = LastMonth
+		    )
+		```
+		formatString: "$#,##0"
+		displayFolder: Homebuilding
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+	column entity_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_key
+	column community_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_key
+	column entity_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_code
+	column community_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_code
+	column month_start
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month_start
+	column lots_available_bom
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: lots_available_bom
+	column lots_released
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: lots_released
+	column lots_offered
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: lots_offered
+	column gross_contracts
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: gross_contracts
+	column cancellations
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cancellations
+	column net_contracts
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: net_contracts
+	column closings
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: closings
+	column starts
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: starts
+	column closing_revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: closing_revenue
+	column closing_cost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: closing_cost
+	column gross_margin_amount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: gross_margin_amount
+	column cycle_time_days_sum
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cycle_time_days_sum
+	column backlog_homes_eom
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: backlog_homes_eom
+	column backlog_value_eom
+		dataType: double
+		summarizeBy: none
+		sourceColumn: backlog_value_eom
+	column is_active_selling
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: is_active_selling
+	column leads
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: leads
+	column traffic
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: traffic
+	partition FactHomebuildingMonth = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "FactHomebuildingMonth.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "date_key", Int64.Type }, { "entity_key", Int64.Type }, { "community_key", Int64.Type }, { "entity_code", type text }, { "community_code", type text }, { "month_start", type date }, { "lots_available_bom", Int64.Type }, { "lots_released", Int64.Type }, { "lots_offered", Int64.Type }, { "gross_contracts", Int64.Type }, { "cancellations", Int64.Type }, { "net_contracts", Int64.Type }, { "closings", Int64.Type }, { "starts", Int64.Type }, { "closing_revenue", type number }, { "closing_cost", type number }, { "gross_margin_amount", type number }, { "cycle_time_days_sum", Int64.Type }, { "backlog_homes_eom", Int64.Type }, { "backlog_value_eom", type number }, { "is_active_selling", Int64.Type }, { "leads", Int64.Type }, { "traffic", Int64.Type }})
+			in
+			    Typed

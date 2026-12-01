@@ -1,0 +1,19 @@
+table DimChannel
+	column channel_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel_key
+	column channel_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel_name
+	partition DimChannel = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "DimChannel.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "channel_key", Int64.Type }, { "channel_name", type text }})
+			in
+			    Typed

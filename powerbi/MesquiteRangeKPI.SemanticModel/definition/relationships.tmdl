@@ -1,0 +1,67 @@
+relationship rel01
+	fromColumn: FactHomebuildingMonth.date_key
+	toColumn: DimDate.date_key
+
+relationship rel02
+	fromColumn: FactHomebuildingMonth.entity_key
+	toColumn: DimEntity.entity_key
+
+relationship rel03
+	fromColumn: FactHomebuildingMonth.community_key
+	toColumn: DimCommunity.community_key
+
+relationship rel04
+	fromColumn: FactLeasingMonth.date_key
+	toColumn: DimDate.date_key
+
+relationship rel05
+	fromColumn: FactLeasingMonth.entity_key
+	toColumn: DimEntity.entity_key
+
+relationship rel06
+	fromColumn: FactLeasingMonth.community_key
+	toColumn: DimCommunity.community_key
+
+relationship rel07
+	fromColumn: FactLandMonth.date_key
+	toColumn: DimDate.date_key
+
+relationship rel08
+	fromColumn: FactLandMonth.entity_key
+	toColumn: DimEntity.entity_key
+
+relationship rel09
+	fromColumn: FactLandMonth.community_key
+	toColumn: DimCommunity.community_key
+
+relationship rel10
+	fromColumn: FactGlMonth.date_key
+	toColumn: DimDate.date_key
+
+relationship rel11
+	fromColumn: FactGlMonth.entity_key
+	toColumn: DimEntity.entity_key
+
+relationship rel12
+	fromColumn: FactGlMonth.community_key
+	toColumn: DimCommunity.community_key
+
+relationship rel13
+	fromColumn: FactGlMonth.account_key
+	toColumn: DimAccount.account_key
+
+relationship rel14
+	fromColumn: FactLeadWeek.date_key
+	toColumn: DimDate.date_key
+
+relationship rel15
+	fromColumn: FactLeadWeek.entity_key
+	toColumn: DimEntity.entity_key
+
+relationship rel16
+	fromColumn: FactLeadWeek.community_key
+	toColumn: DimCommunity.community_key
+
+relationship rel17
+	fromColumn: FactLeadWeek.channel_key
+	toColumn: DimChannel.channel_key

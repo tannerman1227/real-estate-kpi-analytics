@@ -1,0 +1,4 @@
+role MarketingAnalyst
+	modelPermission: read
+
+	tablePermission DimEntity = [entity_code] = "HB" || [entity_code] = "MC"

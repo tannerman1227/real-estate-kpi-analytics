@@ -1,0 +1,47 @@
+table FactLeadWeek
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+	column entity_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_key
+	column community_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_key
+	column channel_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: channel_key
+	column entity_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_code
+	column week_start
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: week_start
+	column leads
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: leads
+	column traffic
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: traffic
+	partition FactLeadWeek = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "FactLeadWeek.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "date_key", Int64.Type }, { "entity_key", Int64.Type }, { "community_key", Int64.Type }, { "channel_key", Int64.Type }, { "entity_code", type text }, { "week_start", type date }, { "leads", Int64.Type }, { "traffic", Int64.Type }})
+			in
+			    Typed

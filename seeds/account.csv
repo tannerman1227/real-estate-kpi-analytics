@@ -1,0 +1,10 @@
+account_code,account_name,statement_line,sign_for_noi,consolidation,kpi_group
+4100,Home closing revenue,Revenue,0,external,home_revenue
+4210,Intercompany lot transfers,Revenue,0,intercompany,intercompany
+4300,Rental revenue,Revenue,1,external,noi
+4400,Other property income,Revenue,1,external,noi
+5100,Cost of home closings,COGS,0,external,home_cogs
+5210,Land development cost,COGS,0,external,land_cost
+6100,Property operating expense,Operating expense,-1,external,noi
+6200,Marketing expense,Operating expense,0,external,marketing
+7100,Interest expense,Below NOI,0,external,interest

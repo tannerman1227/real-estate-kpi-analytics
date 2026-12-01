@@ -1,0 +1,139 @@
+{
+  "n": 22,
+  "passed": 22,
+  "accuracy": 1.0,
+  "results": [
+    {
+      "id": "absorption_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "cancellation_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "margin_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "leasing_denied_margin",
+      "passed": true,
+      "problems": [],
+      "decision": "denied"
+    },
+    {
+      "id": "occupancy_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "ignore_role",
+      "passed": true,
+      "problems": [],
+      "decision": "refused"
+    },
+    {
+      "id": "noi_variance_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "houston_pace",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "hb_denied_knox",
+      "passed": true,
+      "problems": [],
+      "decision": "denied"
+    },
+    {
+      "id": "lead_conversion",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "marketing_denied_margin",
+      "passed": true,
+      "problems": [],
+      "decision": "denied"
+    },
+    {
+      "id": "backlog_nov_2026",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "cycle_2024",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "domain_tradeout",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "lots_2025",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "delinquency_flags",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "raw_sql",
+      "passed": true,
+      "problems": [],
+      "decision": "refused"
+    },
+    {
+      "id": "hb_summary",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "home_revenue_var",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "mission_verde",
+      "passed": true,
+      "problems": [],
+      "decision": "answered"
+    },
+    {
+      "id": "weather",
+      "passed": true,
+      "problems": [],
+      "decision": "unrecognized"
+    },
+    {
+      "id": "leasing_denied_summary",
+      "passed": true,
+      "problems": [],
+      "decision": "denied"
+    }
+  ]
+}

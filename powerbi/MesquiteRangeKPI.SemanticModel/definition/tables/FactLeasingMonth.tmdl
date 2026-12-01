@@ -1,0 +1,108 @@
+table FactLeasingMonth
+	measure 'Occupancy Rate' = DIVIDE(SUM(FactLeasingMonth[units_occupied]), SUM(FactLeasingMonth[units_total]))
+		formatString: "0.0%"
+		displayFolder: Living
+	measure 'Lease Trade-out' = DIVIDE(SUM(FactLeasingMonth[tradeout_delta]), SUM(FactLeasingMonth[tradeout_prior_rent]))
+		formatString: "0.0%"
+		displayFolder: Living
+	measure 'Delinquency Rate' = DIVIDE(SUM(FactLeasingMonth[delinquent_balance]), SUM(FactLeasingMonth[billed_rent]))
+		formatString: "0.0%"
+		displayFolder: Living
+	measure 'NOI Actual' = SUM(FactLeasingMonth[noi_actual])
+		formatString: "$#,##0"
+		displayFolder: Living
+	measure 'NOI vs Budget' = ```
+		DIVIDE(
+		    SUM(FactLeasingMonth[noi_actual_in_budget]) - SUM(FactLeasingMonth[noi_budget]),
+		    SUM(FactLeasingMonth[noi_budget])
+		)
+		```
+		formatString: "0.0%"
+		displayFolder: Living
+	column date_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: date_key
+	column entity_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_key
+	column community_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_key
+	column entity_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_code
+	column community_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: community_code
+	column month_start
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month_start
+	column units_total
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: units_total
+	column units_occupied
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: units_occupied
+	column billed_rent
+		dataType: double
+		summarizeBy: none
+		sourceColumn: billed_rent
+	column other_income
+		dataType: double
+		summarizeBy: none
+		sourceColumn: other_income
+	column operating_expense
+		dataType: double
+		summarizeBy: none
+		sourceColumn: operating_expense
+	column noi_actual
+		dataType: double
+		summarizeBy: none
+		sourceColumn: noi_actual
+	column noi_budget
+		dataType: double
+		summarizeBy: none
+		sourceColumn: noi_budget
+	column noi_actual_in_budget
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: noi_actual_in_budget
+	column delinquent_balance
+		dataType: double
+		summarizeBy: none
+		sourceColumn: delinquent_balance
+	column tradeout_prior_rent
+		dataType: double
+		summarizeBy: none
+		sourceColumn: tradeout_prior_rent
+	column tradeout_delta
+		dataType: double
+		summarizeBy: none
+		sourceColumn: tradeout_delta
+	column tradeout_events
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: tradeout_events
+	partition FactLeasingMonth = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "FactLeasingMonth.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "date_key", Int64.Type }, { "entity_key", Int64.Type }, { "community_key", Int64.Type }, { "entity_code", type text }, { "community_code", type text }, { "month_start", type date }, { "units_total", Int64.Type }, { "units_occupied", Int64.Type }, { "billed_rent", type number }, { "other_income", type number }, { "operating_expense", type number }, { "noi_actual", type number }, { "noi_budget", type number }, { "noi_actual_in_budget", type number }, { "delinquent_balance", type number }, { "tradeout_prior_rent", type number }, { "tradeout_delta", type number }, { "tradeout_events", Int64.Type }})
+			in
+			    Typed

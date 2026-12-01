@@ -1,0 +1,373 @@
+[
+  {
+    "alert_id": "SUM-2026-11",
+    "kind": "monthly_summary",
+    "status": "pending_human_review",
+    "title": "November 2026 operating snapshot",
+    "audience_roles": [
+      "executive",
+      "finance_partner"
+    ],
+    "narrative": "Snapshot for human review. Not released. sales_pace 2.57; absorption_rate 3.8%; cancellation_rate 0.0%; occupancy_rate 94.5%; noi_variance_pct 1.0%; delinquency_rate 2.0%",
+    "kpis": [
+      {
+        "kpi_id": "sales_pace",
+        "display": "2.57",
+        "definition": "Net contracts in the period divided by the number of community-months that had lots offered or at least one gross contract. Net contracts are gross contracts written in the month minus cancellations dated in the month.",
+        "sql": "SELECT\n                SUM(net_contracts) AS numerator,\n                SUM(is_active_selling) AS denominator,\n                SUM(net_contracts) * 1.0 / NULLIF(SUM(is_active_selling), 0) AS value,\n                COUNT(*) AS row_count\n            FROM analytics.vw_homebuilding_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "HB"
+        ]
+      },
+      {
+        "kpi_id": "absorption_rate",
+        "display": "3.8%",
+        "definition": "Net contracts divided by lots offered. Lots offered are lots available at the beginning of the month plus lots released to the sales floor during the month. Cancellations put a lot back only at month end, so a cancelled lot is not available to resell until the next month.",
+        "sql": "SELECT\n                SUM(net_contracts) AS numerator,\n                SUM(lots_offered) AS denominator,\n                SUM(net_contracts) * 1.0 / NULLIF(SUM(lots_offered), 0) AS value,\n                COUNT(*) AS row_count\n            FROM analytics.vw_homebuilding_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "HB"
+        ]
+      },
+      {
+        "kpi_id": "cancellation_rate",
+        "display": "0.0%",
+        "definition": "Cancellations dated in the period divided by gross contracts written in the period. The numerator and the denominator are not the same cohort.",
+        "sql": "SELECT\n                SUM(cancellations) AS numerator,\n                SUM(gross_contracts) AS denominator,\n                SUM(cancellations) * 1.0 / NULLIF(SUM(gross_contracts), 0) AS value,\n                COUNT(*) AS row_count\n            FROM analytics.vw_homebuilding_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "HB"
+        ]
+      },
+      {
+        "kpi_id": "occupancy_rate",
+        "display": "94.5%",
+        "definition": "Occupied units divided by total units, summed across property-months in the period. A 240-unit property counts more than a 22-unit retail asset.",
+        "sql": "SELECT\n                SUM(units_occupied) AS numerator,\n                SUM(units_total) AS denominator,\n                SUM(units_occupied) * 1.0 / NULLIF(SUM(units_total), 0) AS value,\n                COUNT(*) AS row_count\n            FROM analytics.vw_leasing_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "MC"
+        ]
+      },
+      {
+        "kpi_id": "noi_variance_pct",
+        "display": "1.0%",
+        "definition": "(NOI actual minus NOI budget) divided by NOI budget. Property-months whose budget is null because a component failed the budget scale rule are left out of both the numerator and the denominator.",
+        "sql": "SELECT\n                SUM(CASE WHEN noi_budget IS NOT NULL THEN noi_actual END) AS numerator,\n                SUM(noi_budget) AS denominator,\n                (\n                    SUM(CASE WHEN noi_budget IS NOT NULL THEN noi_actual END) - SUM(noi_budget)\n                ) * 1.0 / NULLIF(SUM(noi_budget), 0) AS value,\n                COUNT(*) AS row_count,\n                SUM(CASE WHEN noi_budget IS NULL THEN 1 ELSE 0 END) AS incomplete_budget_rows\n            FROM analytics.vw_leasing_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "MC"
+        ]
+      },
+      {
+        "kpi_id": "delinquency_rate",
+        "display": "2.0%",
+        "definition": "Delinquent receivable balance divided by rent billed in the period.",
+        "sql": "SELECT\n                SUM(delinquent_balance) AS numerator,\n                SUM(billed_rent) AS denominator,\n                SUM(delinquent_balance) * 1.0 / NULLIF(SUM(billed_rent), 0) AS value,\n                COUNT(*) AS row_count\n            FROM analytics.vw_leasing_monthly\n            WHERE month_start >= ? AND month_start < ? AND entity_code IN (?)",
+        "params": [
+          "2026-11-01",
+          "2026-12-01",
+          "MC"
+        ]
+      }
+    ],
+    "why_it_might_be_wrong": "November includes in-transit home closings that are not in GL revenue. NOI variance excludes any null-budget row."
+  },
+  {
+    "alert_id": "ALT-NOI-001",
+    "kind": "variance_alert",
+    "status": "pending_human_review",
+    "title": "Knox Street Lofts NOI more than 10% under budget in 2025-11",
+    "kpi_id": "noi_variance_pct",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "-13.9%",
+    "comparison": "Actual 182,640 versus budget 212,102.",
+    "definition": "NOI actual versus NOI budget where the budget survived the scale rule.",
+    "sql": "SELECT community_name, month_start, noi_actual, noi_budget FROM analytics.vw_leasing_monthly WHERE noi_budget IS NOT NULL AND (noi_actual - noi_budget) / noi_budget <= -0.10",
+    "why_it_might_be_wrong": "A miss against a flat monthly budget can be timing. It is not, by itself, a change in run-rate."
+  },
+  {
+    "alert_id": "ALT-NOI-002",
+    "kind": "variance_alert",
+    "status": "pending_human_review",
+    "title": "Knox Street Lofts NOI more than 10% under budget in 2025-08",
+    "kpi_id": "noi_variance_pct",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "-13.0%",
+    "comparison": "Actual 184,449 versus budget 212,102.",
+    "definition": "NOI actual versus NOI budget where the budget survived the scale rule.",
+    "sql": "SELECT community_name, month_start, noi_actual, noi_budget FROM analytics.vw_leasing_monthly WHERE noi_budget IS NOT NULL AND (noi_actual - noi_budget) / noi_budget <= -0.10",
+    "why_it_might_be_wrong": "A miss against a flat monthly budget can be timing. It is not, by itself, a change in run-rate."
+  },
+  {
+    "alert_id": "ALT-NOI-003",
+    "kind": "variance_alert",
+    "status": "pending_human_review",
+    "title": "Knox Street Lofts NOI more than 10% under budget in 2025-10",
+    "kpi_id": "noi_variance_pct",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "-12.2%",
+    "comparison": "Actual 186,259 versus budget 212,102.",
+    "definition": "NOI actual versus NOI budget where the budget survived the scale rule.",
+    "sql": "SELECT community_name, month_start, noi_actual, noi_budget FROM analytics.vw_leasing_monthly WHERE noi_budget IS NOT NULL AND (noi_actual - noi_budget) / noi_budget <= -0.10",
+    "why_it_might_be_wrong": "A miss against a flat monthly budget can be timing. It is not, by itself, a change in run-rate."
+  },
+  {
+    "alert_id": "ALT-FLG-001",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Hill Country Reserve has 17 weekly_sales_pace flags between 2024-03-04 and 2026-07-06",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "17 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Hill Country Reserve",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-002",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Westbury Trails has 16 weekly_sales_pace flags between 2024-02-26 and 2026-10-19",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "16 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Westbury Trails",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-003",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Clearfork Crossing has 15 weekly_sales_pace flags between 2024-03-04 and 2026-07-13",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "15 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Clearfork Crossing",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-004",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Oak Creek has 15 weekly_sales_pace flags between 2024-03-11 and 2026-10-12",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "15 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Oak Creek",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-005",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Mission Verde has 15 weekly_sales_pace flags between 2024-03-11 and 2026-08-10",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "15 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Mission Verde",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-006",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Pine Hollow has 15 weekly_sales_pace flags between 2024-03-11 and 2026-06-15",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "15 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Pine Hollow",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-007",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Mesa Ridge has 13 weekly_sales_pace flags between 2024-02-26 and 2026-11-16",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "13 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Mesa Ridge",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-008",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Barton Glen has 12 weekly_sales_pace flags between 2024-04-08 and 2026-10-12",
+    "kpi_id": "weekly_sales_pace",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "homebuilding_director"
+    ],
+    "value_display": "12 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Barton Glen",
+      "weekly_sales_pace"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-009",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Pearl District Flats has 5 delinquency_rate flags between 2025-07-01 and 2026-10-01",
+    "kpi_id": "delinquency_rate",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "5 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Pearl District Flats",
+      "delinquency_rate"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-010",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Domain Yard has 4 delinquency_rate flags between 2024-10-01 and 2026-11-01",
+    "kpi_id": "delinquency_rate",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "4 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Domain Yard",
+      "delinquency_rate"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-011",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Knox Street Lofts has 4 delinquency_rate flags between 2025-08-01 and 2025-11-01",
+    "kpi_id": "delinquency_rate",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "4 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Knox Street Lofts",
+      "delinquency_rate"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  },
+  {
+    "alert_id": "ALT-FLG-012",
+    "kind": "anomaly_cluster",
+    "status": "pending_human_review",
+    "title": "Sagewood Apartments has 3 delinquency_rate flags between 2026-01-01 and 2026-10-01",
+    "kpi_id": "delinquency_rate",
+    "audience_roles": [
+      "executive",
+      "finance_partner",
+      "leasing_manager"
+    ],
+    "value_display": "3 flags",
+    "definition": "Cluster of z-score or IQR flags on the approved anomaly view.",
+    "sql": "SELECT * FROM analytics.vw_anomaly_flag WHERE community_name = ? AND kpi_id = ?",
+    "params": [
+      "Sagewood Apartments",
+      "delinquency_rate"
+    ],
+    "why_it_might_be_wrong": "Many tests are run. A cluster is a queue for a person, not a released finding."
+  }
+]

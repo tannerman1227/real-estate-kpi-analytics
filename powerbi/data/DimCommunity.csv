@@ -1,0 +1,19 @@
+community_key,entity_key,community_code,community_name,metro,city,asset_class
+1,1,BARTON,Barton Glen,Austin,Austin,Single Family
+2,3,BAYBND,Bayou Bend Flats,Houston,Houston,Multifamily
+3,2,BEXTRC,Bexar County Tract,San Antonio,New Braunfels,Land
+4,1,CLRFORK,Clearfork Crossing,Dallas,Fort Worth,Single Family
+5,2,COLTRC,Collin County Tract,Dallas,Anna,Land
+6,3,DOMYRD,Domain Yard,Austin,Austin,Multifamily
+7,2,HAYTRC,Hays County Tract,Austin,Kyle,Land
+8,1,HILLCR,Hill Country Reserve,Austin,Dripping Springs,Single Family
+9,3,KNOXLF,Knox Street Lofts,Dallas,Dallas,Multifamily
+10,1,MESRDG,Mesa Ridge,Dallas,McKinney,Single Family
+11,1,MISVER,Mission Verde,San Antonio,San Antonio,Single Family
+12,1,OAKCRK,Oak Creek,Houston,Katy,Single Family
+13,3,PEARL,Pearl District Flats,San Antonio,San Antonio,Multifamily
+14,1,PINHOL,Pine Hollow,Houston,Cypress,Single Family
+15,3,SAGEWD,Sagewood Apartments,Houston,Houston,Multifamily
+16,2,WALTRC,Waller County Tract,Houston,Waller,Land
+17,1,WSBURY,Westbury Trails,Houston,Richmond,Single Family
+18,3,WSHOPS,Westheimer Shoppes,Houston,Houston,Retail

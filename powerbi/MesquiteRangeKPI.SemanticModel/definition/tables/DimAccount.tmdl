@@ -1,0 +1,39 @@
+table DimAccount
+	column account_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_key
+	column account_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_code
+	column account_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_name
+	column statement_line
+		dataType: string
+		summarizeBy: none
+		sourceColumn: statement_line
+	column sign_for_noi
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: sign_for_noi
+	column consolidation
+		dataType: string
+		summarizeBy: none
+		sourceColumn: consolidation
+	column kpi_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kpi_group
+	partition DimAccount = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "DimAccount.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "account_key", Int64.Type }, { "account_code", type text }, { "account_name", type text }, { "statement_line", type text }, { "sign_for_noi", Int64.Type }, { "consolidation", type text }, { "kpi_group", type text }})
+			in
+			    Typed

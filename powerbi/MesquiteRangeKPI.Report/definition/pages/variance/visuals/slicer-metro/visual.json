@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "slicer-metro",
+  "position": {
+    "x": 1040,
+    "y": 70,
+    "z": 1000,
+    "width": 220,
+    "height": 280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCommunity"
+                    }
+                  },
+                  "Property": "metro"
+                }
+              },
+              "queryRef": "DimCommunity.metro",
+              "nativeQueryRef": "metro"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Metro'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+role LeasingManager
+	modelPermission: read
+
+	tablePermission DimEntity = [entity_code] = "MC"

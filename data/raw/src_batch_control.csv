@@ -1,0 +1,11 @@
+table_name,row_count,extract_batch_id
+src_batch_control,10,BATCH-2026-12-01
+src_contract,1153,BATCH-2026-12-01
+src_delinquency,210,BATCH-2026-12-01
+src_gl_actual,1866,BATCH-2026-12-01
+src_gl_budget,1960,BATCH-2026-12-01
+src_land_month,140,BATCH-2026-12-01
+src_lead_week,4864,BATCH-2026-12-01
+src_lease_event,1871,BATCH-2026-12-01
+src_lot_release,59,BATCH-2026-12-01
+src_rent_snapshot,211,BATCH-2026-12-01

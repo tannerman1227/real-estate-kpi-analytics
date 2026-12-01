@@ -1,0 +1,19 @@
+community_code,community_name,entity_code,metro,city,asset_class,opening_lots_available,lot_capacity,unit_count,opening_as_of
+OAKCRK,Oak Creek,HB,Houston,Katy,Single Family,62,220,0,2024-01-01
+PINHOL,Pine Hollow,HB,Houston,Cypress,Single Family,54,190,0,2024-01-01
+WSBURY,Westbury Trails,HB,Houston,Richmond,Single Family,70,250,0,2024-01-01
+MESRDG,Mesa Ridge,HB,Dallas,McKinney,Single Family,48,180,0,2024-01-01
+CLRFORK,Clearfork Crossing,HB,Dallas,Fort Worth,Single Family,44,160,0,2024-01-01
+BARTON,Barton Glen,HB,Austin,Austin,Single Family,40,140,0,2024-01-01
+HILLCR,Hill Country Reserve,HB,Austin,Dripping Springs,Single Family,26,72,0,2024-01-01
+MISVER,Mission Verde,HB,San Antonio,San Antonio,Single Family,58,200,0,2024-01-01
+WALTRC,Waller County Tract,LD,Houston,Waller,Land,0,0,0,2024-01-01
+HAYTRC,Hays County Tract,LD,Austin,Kyle,Land,0,0,0,2024-01-01
+COLTRC,Collin County Tract,LD,Dallas,Anna,Land,0,0,0,2024-01-01
+BEXTRC,Bexar County Tract,LD,San Antonio,New Braunfels,Land,0,0,0,2024-01-01
+SAGEWD,Sagewood Apartments,MC,Houston,Houston,Multifamily,0,0,248,2024-01-01
+BAYBND,Bayou Bend Flats,MC,Houston,Houston,Multifamily,0,0,186,2024-01-01
+KNOXLF,Knox Street Lofts,MC,Dallas,Dallas,Multifamily,0,0,164,2024-01-01
+DOMYRD,Domain Yard,MC,Austin,Austin,Multifamily,0,0,212,2024-01-01
+PEARL,Pearl District Flats,MC,San Antonio,San Antonio,Multifamily,0,0,142,2024-01-01
+WSHOPS,Westheimer Shoppes,MC,Houston,Houston,Retail,0,0,22,2024-01-01

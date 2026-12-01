@@ -1,0 +1,86 @@
+// Governed measures for Mesquite Range KPI.
+// Generated from rekpi/powerbi_project.py so the expressions stay aligned with the KPI catalog.
+// These are the same expressions embedded in the TMDL model.
+
+// kpi: net_contracts  table: FactHomebuildingMonth
+Net Contracts =
+SUM(FactHomebuildingMonth[net_contracts])
+
+// kpi: sales_pace  table: FactHomebuildingMonth
+Sales Pace =
+DIVIDE(SUM(FactHomebuildingMonth[net_contracts]), SUM(FactHomebuildingMonth[is_active_selling]))
+
+// kpi: absorption_rate  table: FactHomebuildingMonth
+Absorption Rate =
+DIVIDE(SUM(FactHomebuildingMonth[net_contracts]), SUM(FactHomebuildingMonth[lots_offered]))
+
+// kpi: cancellation_rate  table: FactHomebuildingMonth
+Cancellation Rate =
+DIVIDE(SUM(FactHomebuildingMonth[cancellations]), SUM(FactHomebuildingMonth[gross_contracts]))
+
+// kpi: gross_margin_per_closing  table: FactHomebuildingMonth
+Gross Margin per Closing =
+DIVIDE(SUM(FactHomebuildingMonth[gross_margin_amount]), SUM(FactHomebuildingMonth[closings]))
+
+// kpi: gross_margin_pct  table: FactHomebuildingMonth
+Gross Margin Percent =
+DIVIDE(SUM(FactHomebuildingMonth[gross_margin_amount]), SUM(FactHomebuildingMonth[closing_revenue]))
+
+// kpi: cycle_time_days  table: FactHomebuildingMonth
+Cycle Time Days =
+DIVIDE(SUM(FactHomebuildingMonth[cycle_time_days_sum]), SUM(FactHomebuildingMonth[closings]))
+
+// kpi: backlog_value  table: FactHomebuildingMonth
+Backlog Value =
+VAR LastMonth = MAX(FactHomebuildingMonth[month_start])
+RETURN
+    CALCULATE(
+        SUM(FactHomebuildingMonth[backlog_value_eom]),
+        FactHomebuildingMonth[month_start] = LastMonth
+    )
+
+// kpi: occupancy_rate  table: FactLeasingMonth
+Occupancy Rate =
+DIVIDE(SUM(FactLeasingMonth[units_occupied]), SUM(FactLeasingMonth[units_total]))
+
+// kpi: lease_trade_out  table: FactLeasingMonth
+Lease Trade-out =
+DIVIDE(SUM(FactLeasingMonth[tradeout_delta]), SUM(FactLeasingMonth[tradeout_prior_rent]))
+
+// kpi: delinquency_rate  table: FactLeasingMonth
+Delinquency Rate =
+DIVIDE(SUM(FactLeasingMonth[delinquent_balance]), SUM(FactLeasingMonth[billed_rent]))
+
+// kpi: noi  table: FactLeasingMonth
+NOI Actual =
+SUM(FactLeasingMonth[noi_actual])
+
+// kpi: noi_variance_pct  table: FactLeasingMonth
+NOI vs Budget =
+DIVIDE(
+    SUM(FactLeasingMonth[noi_actual_in_budget]) - SUM(FactLeasingMonth[noi_budget]),
+    SUM(FactLeasingMonth[noi_budget])
+)
+
+// kpi: home_revenue_variance_pct  table: FactGlMonth
+Home Revenue vs Budget =
+DIVIDE(
+    CALCULATE(SUM(FactGlMonth[amount_actual]), DimAccount[account_code] = "4100")
+        - CALCULATE(SUM(FactGlMonth[amount_budget]), DimAccount[account_code] = "4100"),
+    CALCULATE(SUM(FactGlMonth[amount_budget]), DimAccount[account_code] = "4100")
+)
+
+// kpi: noi  table: FactGlMonth
+NOI Actual GL =
+SUMX(
+    FILTER(DimAccount, DimAccount[sign_for_noi] <> 0),
+    CALCULATE(SUM(FactGlMonth[amount_actual])) * DimAccount[sign_for_noi]
+)
+
+// kpi: lots_delivered  table: FactLandMonth
+Lots Delivered =
+SUM(FactLandMonth[lots_delivered])
+
+// kpi: intercompany_lot_revenue  table: FactLandMonth
+Intercompany Lot Revenue =
+SUM(FactLandMonth[intercompany_revenue])

@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+.streamlit/secrets.toml
+outputs/tmp/

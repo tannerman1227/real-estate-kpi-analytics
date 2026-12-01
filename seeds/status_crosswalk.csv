@@ -1,0 +1,11 @@
+source_code,status_code
+CLOSED,closed
+C,closed
+SETTLED,closed
+CANCELLED,cancelled
+CANCELED,cancelled
+X,cancelled
+BACKLOG,backlog
+UNDER CONTRACT,backlog
+UC,backlog
+PENDING,backlog

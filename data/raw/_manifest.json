@@ -1,0 +1,84 @@
+{
+  "company": "Mesquite Range Partners",
+  "seed": 1227,
+  "as_of": "2026-11-30",
+  "gl_cutoff_day": 27,
+  "defects": {
+    "accepted_contracts": 1035,
+    "earlier_wrong_versions": 83,
+    "exact_duplicate_rows": 21,
+    "orphan_contracts": 12,
+    "cancel_after_close_contracts": 2,
+    "late_batch_contracts": 11,
+    "source_rows": 1153
+  },
+  "budget_scale_defect": {
+    "community_code": "KNOXLF",
+    "account_code": "4300",
+    "month": "2025-04-01",
+    "true_amount": 318949.8,
+    "stored_amount": 318.95
+  },
+  "rent_snapshot_bad_earlier_row": {
+    "community_code": "SAGEWD",
+    "month_start": "2025-06-01",
+    "units_occupied_delta": -40
+  },
+  "batch_control": [
+    {
+      "table_name": "src_batch_control",
+      "row_count": 10,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_contract",
+      "row_count": 1153,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_delinquency",
+      "row_count": 210,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_gl_actual",
+      "row_count": 1866,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_gl_budget",
+      "row_count": 1960,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_land_month",
+      "row_count": 140,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_lead_week",
+      "row_count": 4864,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_lease_event",
+      "row_count": 1871,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_lot_release",
+      "row_count": 59,
+      "extract_batch_id": "BATCH-2026-12-01"
+    },
+    {
+      "table_name": "src_rent_snapshot",
+      "row_count": 211,
+      "extract_batch_id": "BATCH-2026-12-01"
+    }
+  ],
+  "notes": [
+    "Control totals are computed from the clean simulation, before source-file defects.",
+    "The contract extract keeps the clean version as the latest extract_ts.",
+    "December 2026 GL is not in the extract. Closings on or after the cutoff in November 2026 are in transit."
+  ]
+}

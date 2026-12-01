@@ -1,0 +1,177 @@
+{
+  "as_of": "2026-11-30",
+  "metrics": {
+    "sales_pace_2024": {
+      "value": 3.90625,
+      "display": "3.91"
+    },
+    "absorption_rate_2024": {
+      "value": 0.053724928366762174,
+      "display": "5.4%"
+    },
+    "cancellation_rate_2024": {
+      "value": 0.06015037593984962,
+      "display": "6.0%"
+    },
+    "gross_margin_per_closing_2024": {
+      "value": 111038.726,
+      "display": "$111,039"
+    },
+    "cycle_time_days_2024": {
+      "value": 139.652,
+      "display": "139.7"
+    },
+    "net_contracts_2024": {
+      "value": 375,
+      "display": "375"
+    },
+    "closings_2024": {
+      "value": 250,
+      "display": "250"
+    },
+    "occupancy_rate_2024": {
+      "value": 0.9465263518138262,
+      "display": "94.7%"
+    },
+    "delinquency_rate_2024": {
+      "value": 0.01811810733692534,
+      "display": "1.8%"
+    },
+    "noi_variance_pct_2024": {
+      "value": 0.0172902244264423,
+      "display": "1.7%"
+    },
+    "lease_trade_out_2024": {
+      "value": 0.04487277459316508,
+      "display": "4.5%"
+    },
+    "home_revenue_variance_pct_2024": {
+      "value": -0.17090035764022143,
+      "display": "-17.1%"
+    },
+    "sales_pace_2025": {
+      "value": 2.6979166666666665,
+      "display": "2.70"
+    },
+    "absorption_rate_2025": {
+      "value": 0.027018568746088045,
+      "display": "2.7%"
+    },
+    "cancellation_rate_2025": {
+      "value": 0.13953488372093023,
+      "display": "14.0%"
+    },
+    "gross_margin_per_closing_2025": {
+      "value": 92638.93938181817,
+      "display": "$92,639"
+    },
+    "cycle_time_days_2025": {
+      "value": 155.64727272727274,
+      "display": "155.6"
+    },
+    "net_contracts_2025": {
+      "value": 259,
+      "display": "259"
+    },
+    "closings_2025": {
+      "value": 275,
+      "display": "275"
+    },
+    "occupancy_rate_2025": {
+      "value": 0.9444729637234771,
+      "display": "94.4%"
+    },
+    "delinquency_rate_2025": {
+      "value": 0.021199958301545477,
+      "display": "2.1%"
+    },
+    "noi_variance_pct_2025": {
+      "value": 0.013225243527115498,
+      "display": "1.3%"
+    },
+    "lease_trade_out_2025": {
+      "value": 0.044264948925871385,
+      "display": "4.4%"
+    },
+    "home_revenue_variance_pct_2025": {
+      "value": -0.14962082119914544,
+      "display": "-15.0%"
+    },
+    "sales_pace_2026": {
+      "value": 3.8095238095238093,
+      "display": "3.81"
+    },
+    "absorption_rate_2026": {
+      "value": 0.04635665652614805,
+      "display": "4.6%"
+    },
+    "cancellation_rate_2026": {
+      "value": 0.04477611940298507,
+      "display": "4.5%"
+    },
+    "gross_margin_per_closing_2026": {
+      "value": 97673.82070469798,
+      "display": "$97,674"
+    },
+    "cycle_time_days_2026": {
+      "value": 155.79194630872485,
+      "display": "155.8"
+    },
+    "net_contracts_2026": {
+      "value": 320,
+      "display": "320"
+    },
+    "closings_2026": {
+      "value": 298,
+      "display": "298"
+    },
+    "occupancy_rate_2026": {
+      "value": 0.944558521560575,
+      "display": "94.5%"
+    },
+    "delinquency_rate_2026": {
+      "value": 0.019177774229571884,
+      "display": "1.9%"
+    },
+    "noi_variance_pct_2026": {
+      "value": 0.011125946289013859,
+      "display": "1.1%"
+    },
+    "lease_trade_out_2026": {
+      "value": 0.03608650241849692,
+      "display": "3.6%"
+    },
+    "home_revenue_variance_pct_2026": {
+      "value": 0.04138403375065691,
+      "display": "4.1%"
+    }
+  },
+  "phrases": [
+    "In 2025, homebuilding sales pace was 2.70 net contracts per active community-month, down from 3.91 in 2024.",
+    "2025 absorption was 2.7%, compared with 5.4% in 2024. Absorption is net contracts divided by lots offered (beginning inventory plus releases), not an annualized rate and not an average of community rates.",
+    "The 2025 cancellation rate was 14.0%, compared with 6.0% in 2024. Cancellations are dated in the cancel month, so this is not a cohort fallout rate.",
+    "Gross margin per closing was $92,639 in 2025 and $111,039 in 2024, on the operational close date, before overhead, marketing, and interest.",
+    "Average contract-to-close cycle time was 155.6 days in 2025 and 139.7 days in 2024.",
+    "Living occupancy in 2025 was 94.4% and delinquency was 2.1% of billed rent.",
+    "2025 NOI versus budget was 1.3% after dropping the one property-month whose budget failed the scale rule.",
+    "Knox Street Lofts delinquency was 6.8% in August 2025, and NOI that month was -13.0% versus budget.",
+    "Domain Yard lease trade-out was -3.0% in the first half of 2026 and 4.5% in the second half. The full-year 2026 rate was 3.6%.",
+    "Home-closing revenue recognized in the GL is $397,283,185. Event-dated closing revenue is $398,849,149. The $1,565,964 difference is November 2026 closings on or after the 27th, still in transit.",
+    "Backlog value at 30 November 2026 was $62,422,614.",
+    "12 contracts with community code ZZUNK and 2 contracts with a cancel date after the close date were quarantined and are in neither the facts nor the GL.",
+    "The governed-agent evaluation passed 22 of 22 scripted questions.",
+    "14 of 14 data-quality checks passed, including the home-revenue bridge and the budget-scale rejection."
+  ],
+  "months_supply_2024": 17.077333333333332,
+  "months_supply_2025": 35.335907335907336,
+  "domain_h1": "-3.0%",
+  "domain_h2": "4.5%",
+  "in_transit_revenue": 1565963.66,
+  "event_revenue": 398849148.78,
+  "gl_revenue": 397283185.12,
+  "quality_passed": 14,
+  "quality_total": 14,
+  "eval_passed": 22,
+  "eval_n": 22,
+  "review_items": 16
+}

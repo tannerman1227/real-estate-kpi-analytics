@@ -1,0 +1,27 @@
+table DimEntity
+	column entity_key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: entity_key
+	column entity_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: entity_code
+	column entity_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: entity_name
+	column division
+		dataType: string
+		summarizeBy: none
+		sourceColumn: division
+	partition DimEntity = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents(#"DataRoot" & "DimEntity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Promoted, {{ "entity_key", Int64.Type }, { "entity_code", type text }, { "entity_name", type text }, { "division", type text }})
+			in
+			    Typed

@@ -151,8 +151,22 @@ def test_tmdl_relationships_point_at_real_columns(con):
 def test_readme_quotes_the_run():
     headline = json.loads(Path("outputs/headline.json").read_text())
     readme = Path("README.md").read_text()
+    guide = Path("docs/project_guide.md").read_text()
+    # The full generated sentences stay in the guide. The README keeps the
+    # headline figures, and those figures have to be the ones the run produced.
     for phrase in headline["phrases"]:
-        assert phrase in readme
+        assert phrase in guide
+    metrics = headline["metrics"]
+    for key in (
+        "sales_pace_2024",
+        "sales_pace_2025",
+        "gross_margin_per_closing_2025",
+        "occupancy_rate_2025",
+        "noi_variance_pct_2025",
+    ):
+        assert metrics[key]["display"] in readme
+    assert f"{headline['quality_passed']} of {headline['quality_total']}" in readme
+    assert f"{headline['eval_passed']} of {headline['eval_n']}" in readme
 
 
 def test_review_queue_is_pending_and_scoped(con):
